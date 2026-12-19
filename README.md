@@ -13,6 +13,10 @@ and document-processing libraries.
 | [Day 3](week1/day3/README.md) | Tokens and usage | Token counts, prompt/completion usage, response limits |
 | [Day 4](week1/day4/README.md) | Structured JSON | Pydantic models, JSON schemas, validated model output |
 | [LLM Resume Evaluator](week1/LLM_Resume_Evaluator/README.md) | Resume ranking project | PDF/DOCX extraction, structured resume parsing, candidate matching |
+| [Day 6](week2/day6/README.md) | Prompt engineering | Role, task, constraints, output format, fallback behavior |
+| [Day 7](week2/day7/README.md) | ReAct agents | Reasoning loops, actions, observations, tool execution |
+| [Day 8](week2/day8/README.md) | Prompt chaining | Sequential LLM calls, resume/job extraction, matching |
+| [Day 9](week2/day9/README.md) | Streaming responses | Incremental chat completion output, `stream=True` |
 
 ## Tech Stack
 
@@ -28,16 +32,34 @@ and document-processing libraries.
 
 ```text
 Ai_Learnings/
-└── week1/
-    ├── day1/                 # Basic chat completion
-    ├── day2/                 # System and user prompts
-    ├── day3/                 # Token usage
-    ├── day4/                 # Structured Pydantic output
-    └── LLM_Resume_Evaluator/
-        ├── resume/           # PDF and DOCX input resumes
-        ├── resume_parser.py  # Parsing and ranking workflow
-        └── pyproject.toml
+├── week1/
+│   ├── day1/                 # Basic chat completion
+│   ├── day2/                 # System and user prompts
+│   ├── day3/                 # Token usage
+│   ├── day4/                 # Structured Pydantic output
+│   └── LLM_Resume_Evaluator/
+│       ├── resume/           # PDF and DOCX input resumes
+│       ├── resume_parser.py  # Parsing and ranking workflow
+│       └── pyproject.toml
+└── week2/
+    ├── day6/                 # Prompt engineering
+    ├── day7/                 # ReAct agent with tools
+    ├── day8/                 # Prompt chaining
+    └── day9/                 # Streaming responses
 ```
+
+## Week 2 Overview
+
+Week 2 moves from a single prompt to application-level control of the model:
+
+| Exercise | What the example analyzes | Main pattern |
+| --- | --- | --- |
+| Day 6 | A support complaint | Controlled classification with strict output rules |
+| Day 7 | A shopping and calculation request | Iterative reasoning with tool calls and observations |
+| Day 8 | A resume and a job description | Sequential extraction and candidate matching |
+| Day 9 | An explanation request | Streaming the answer as text chunks arrive |
+
+See [Week 2](week2/README.md) for setup, learning goals, and exercise comparisons.
 
 ## Prerequisites
 
@@ -88,6 +110,22 @@ cd ../day4
 uv run json_pydantic.py
 ```
 
+Run the Week 2 exercises from their respective directories:
+
+```powershell
+cd week2/day6
+uv run prompt_eng.py
+
+cd ../day7
+uv run reAct_chain.py
+
+cd ../day8
+uv run prompt_chaining.py
+
+cd ../day9
+uv run streaming.py
+```
+
 The resume evaluator can be run from its project directory:
 
 ```powershell
@@ -105,6 +143,10 @@ Place PDF or DOCX resumes in the `resume/` directory before running the evaluato
 3. Measure prompt and completion token usage.
 4. Use Pydantic schemas to validate structured model output.
 5. Combine document extraction with LLM parsing for an end-to-end application.
+6. Engineer prompts with role, constraints, fallback rules, and strict formats.
+7. Use a ReAct loop to let the model request tools and process observations.
+8. Chain multiple model calls for extraction, analysis, and decision-making.
+9. Stream model output to improve interactive response latency.
 
 ## Safety and Data Handling
 
