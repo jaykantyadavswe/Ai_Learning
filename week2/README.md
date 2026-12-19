@@ -122,26 +122,180 @@ uv run streaming.py
 
 ## Interview questions
 
-### What does prompt engineering control?
+### 1. What does prompt engineering control?
 
 Prompt engineering controls role, task scope, context, constraints, examples,
 fallback behavior, and the expected output format. It improves behavior but
 does not eliminate the need for application validation.
 
-### What is a ReAct agent?
+### 2. What is the purpose of a system prompt?
+
+A system prompt establishes the model's role, behavior, restrictions, and
+response conventions for a conversation or task. It is not a security boundary
+and must be combined with application-level validation.
+
+### 3. What makes a prompt effective?
+
+An effective prompt clearly defines the role, task, inputs, constraints,
+fallback behavior, and expected format. Relevant examples can improve consistency,
+while unnecessary instructions can increase cost or ambiguity.
+
+### 4. What is role prompting?
+
+Role prompting tells the model to follow the behavior of a specific type of
+assistant, such as a support agent or HR assistant. The role provides context
+but does not guarantee that the model will follow every instruction.
+
+### 5. Why use constrained output formats?
+
+Constrained formats make output easier for application code to parse and
+validate. Closed categories and single-word or JSON responses reduce variations,
+but the application should still normalize or validate the result.
+
+### 6. What is zero-shot prompting?
+
+Zero-shot prompting asks the model to perform a task without task examples.
+The prompt relies on clear instructions and the model's existing knowledge.
+
+### 7. What is few-shot prompting?
+
+Few-shot prompting includes representative input and output examples in the
+prompt. Examples can improve format and classification consistency, but should
+be reviewed for bias and kept within the context limit.
+
+### 8. What is prompt injection?
+
+Prompt injection is an attempt to make a model ignore instructions or expose
+restricted behavior through untrusted text. Applications must treat documents,
+uploaded content, tool output, and user input as untrusted data.
+
+### 9. What is a ReAct agent?
 
 A ReAct agent alternates between model reasoning and external actions. The
 model identifies an action, the application executes it, and the observation
 is added to the next model turn.
 
-### Why chain prompts?
+### 10. What are Thought, Action, and Observation in ReAct?
+
+- Thought explains the model's next reasoning step.
+- Action asks the application to execute a tool.
+- Observation contains the tool's result and becomes context for the next step.
+
+### 11. How does the Day 7 ReAct loop work?
+
+The model receives a system prompt and user request, generates a response, and
+the application parses an action. It executes the matching Python function,
+appends the observation to the message history, and starts another model turn.
+The loop ends at a final answer or the configured step limit.
+
+### 12. Why should agent loops have a maximum step count?
+
+A step limit prevents a model from looping indefinitely or using tools
+unnecessarily. It is a cost, latency, and reliability guardrail.
+
+### 13. What is the risk of using `eval()` for tools?
+
+`eval()` can execute arbitrary Python code if user input is not strictly
+controlled. Production calculators should use a validated expression parser or
+allow-listed arithmetic operations.
+
+### 14. What is tool calling?
+
+Tool calling is a pattern where a model requests an external function or API
+instead of pretending to know the result. The application validates the call,
+executes approved tools, and returns observations to the model.
+
+### 15. What is the difference between tool calling and ReAct?
+
+Tool calling describes model-to-application function execution. ReAct is a
+broader loop that combines reasoning steps, actions, observations, and repeated
+turns until an answer is produced.
+
+### 16. What are common tool-calling security risks?
+
+Risks include unauthorized actions, excessive privileges, prompt injection,
+argument manipulation, sensitive data exposure, and denial-of-service loops.
+Use authentication, allow-lists, schema validation, least privilege, limits,
+logging, and human approval for risky operations.
+
+### 17. Why chain prompts?
 
 Chaining divides a complex task into focused steps. It improves inspectability,
 debugging, and reusability, but adds latency and requires explicit state
 passed between steps.
 
-### What is streamed output?
+### 18. What is the difference between prompt chaining and prompt routing?
+
+Prompt chaining runs a sequence of model steps in a fixed or conditional order.
+Prompt routing chooses the next prompt or model based on intent or input type.
+They can be combined.
+
+### 19. What is an example of a prompt chain in Week 2?
+
+Day 8 extracts skills from a resume, extracts requirements from a job
+description, and performs a third model call to compare the two and produce a
+score and verdict.
+
+### 20. How does chaining improve reliability?
+
+Focused prompts reduce unrelated instructions and make intermediate results
+observable. Structured outputs, explicit schemas, validation, and failure
+handling can then be added at each step.
+
+### 21. What are the disadvantages of prompt chaining?
+
+Chaining adds latency and provider cost, propagates errors between steps, and
+requires state management. A smaller workflow may be faster and less complex
+as one direct prompt.
+
+### 22. What is a grounding problem in resume matching?
+
+Grounding means basing an answer on the supplied resume and job description.
+The model should not invent candidate experience or requirements that are not
+present in the inputs.
+
+### 23. What is temperature, and how is it used here?
+
+Temperature controls response randomness. Lower temperatures make output more
+consistent and are suitable for deterministic tasks such as extraction or tool
+selection. The Day 7 agent sets temperature to `0`.
+
+### 24. Does temperature `0` guarantee deterministic output?
+
+No. It reduces sampling randomness but provider behavior, model changes,
+defaults, and external state can still produce variation. Validation remains
+necessary.
+
+### 25. What is streamed output?
 
 Streaming sends response text in chunks as the model generates it. The client
 can render or process the chunks immediately instead of waiting for a complete
 response.
+
+### 26. How does `stream=True` change an application?
+
+The application receives an iterable response instead of only a final response
+object. It must iterate chunks, skip empty content, accumulate text when needed,
+and handle stream errors or cancellation.
+
+### 27. What is time-to-first-token?
+
+Time-to-first-token is the delay before the first useful output arrives. It
+measures perceived responsiveness but not the total generation time.
+
+### 28. Is streaming always faster?
+
+Streaming usually does not reduce total generation time. It improves perceived
+latency because output appears while the answer is still being generated.
+
+### 29. What validation should an LLM application include?
+
+Validation should check required fields, types, allowed values, output lengths,
+schema compatibility, and domain constraints. It should also handle missing
+API keys, provider failures, rate limits, unsafe content, and partial responses.
+
+### 30. How can prompts support reproducible testing?
+
+Store prompts in constants or files, use fixed inputs and lower temperatures,
+mock the model client in tests, validate expected schemas and categories, and
+test success, missing-input, fallback, and provider-failure paths.
